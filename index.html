@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="./src/css/style.css">
+</head>
+
+<body>
+    <h1 id="title">To-Do List</h1>
+
+    <div id="container">
+
+        <section id="add-task">
+
+            <img src="./src/images/nova-tarefa.png" alt="" srcset="">
+
+            <div class="input-container">
+                <input type="text" id="task-input" placeholder="Adicione uma nova tarefa...">
+                <button id="add_task_button">Adicionar</button>
+            </div>
+
+        </section>
+
+        <section id="task-list">
+
+
+            <div class="container-task-list">
+                <h2 class="sub-title">Tarefas Pendentes</h2>
+                <ul id="task-list-pending"></ul>
+            </div>
+
+            <div class="container-task-list">
+                <h2 class="sub-title">Tarefas Concluídas</h2>
+                <ul id="task-list-completed"></ul>
+            </div>
+        </section>
+
+    </div>
+    <script type="module" src="./src/js/script.js"></script>
+</body>
+
+</html>
