@@ -8,7 +8,7 @@ const addTaskButton = document.querySelector('#add_task_button');
 const tasksPendingList = ['Fazer almoço', 'Lavar louça'];
 const tasksCompletedList = [];
 
-function renderTasks(elements,listRender) {
+function renderTasks(elements, listRender) {
 
     listRender.innerHTML = ''
 
@@ -16,7 +16,7 @@ function renderTasks(elements,listRender) {
         const task = document.createElement('li');
         task.classList.add('tasks')
         task.textContent = t;
-        
+
         listRender.appendChild(task)
     })
 }
@@ -47,12 +47,16 @@ addTaskButton.addEventListener('click', () => {
 
     tasksPendingList.push(inputValue);
     renderTasks(tasksPendingList, pendingTasksList);
+    renderTasks(tasksCompletedList, completedTasksList);
+    taskInput.focus();
     taskInput.value = '';
 })
 
 
-function main(){
+function main() {
+
     renderTasks(tasksPendingList, pendingTasksList);
+    renderTasks(tasksCompletedList, completedTasksList);
 }
 
 main();
