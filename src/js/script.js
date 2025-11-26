@@ -13,9 +13,33 @@ function renderTasks(elements, listRender) {
     listRender.innerHTML = ''
 
     elements.forEach(t => {
+
+        const spanCompleted = document.createElement('span');
+        const spanTask = document.createElement('span');
+        const spanDelete = document.createElement('span');
+
+        const inputComplete = document.createElement('input');
+        inputComplete.type = 'radio'
+
+        const buttonDelete = document.createElement('button');
+        buttonDelete.classList.add('delete_task');
+
+        const iconDelete = document.createElement('img');
+        iconDelete.setAttribute('src', './src/images/lixeira.png');
+        iconDelete.classList.add('icon-delete')
+        buttonDelete.appendChild(iconDelete)
+
+        spanCompleted.appendChild(inputComplete);
+        spanTask.textContent = t;
+        spanDelete.appendChild(buttonDelete);
+
         const task = document.createElement('li');
         task.classList.add('tasks')
-        task.textContent = t;
+
+        task.appendChild(spanCompleted)
+        task.appendChild(spanTask)
+        task.appendChild(spanDelete)
+        // task.textContent = t;
 
         listRender.appendChild(task)
     })
@@ -51,7 +75,6 @@ addTaskButton.addEventListener('click', () => {
     taskInput.focus();
     taskInput.value = '';
 })
-
 
 function main() {
 
